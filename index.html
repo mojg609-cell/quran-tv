@@ -299,7 +299,7 @@ function lockKeys(e) {
 const audio = new Audio();
 audio.preload = 'metadata';            // مفيش تحميل ورا الكواليس: التلاوة بتيجي وقت التشغيل بس
 audio.setAttribute('playsinline', '');
-let idx = 0, playing = false, vol = 0.9, fails = 0, lastTick = 0, stalls = 0, dead = false;
+let idx = 0, playing = false, vol = 0.9, fails = 0, lastTick = 0, stalls = 0, dead = false, deadTimer = null;
 
 const surahName = $('surahName'), reciterName = $('reciterName'), barFill = $('barFill');
 const tElapsed = $('tElapsed'), tTotal = $('tTotal'), nextName = $('nextName');
@@ -317,7 +317,7 @@ function renderNow(i) {
 }
 function play() {
   if (dead) { dead = false; fails = 0; }
-  audio.play().then(() => { playing = true; lastTick = Date.now(); tapPlay.hidden = true; })
+  audio.play().then(() => { playing = true; lastTick = Date.now(); tapPlay.hidden = true; clearTimeout(deadTimer); })
     .catch(() => { playing = false; tapPlay.hidden = false; });
 }
 function load(i, autoplay) {
@@ -350,6 +350,8 @@ audio.addEventListener('error', () => {             // محاولات محدود
     dead = true; playing = false;
     tapPlay.querySelector('div').textContent = 'النت وقع · دوس OK للمحاولة تاني';
     tapPlay.hidden = false;
+    clearTimeout(deadTimer);                       // محاولة واحدة كل دقيقة ونص، مش لوب
+    deadTimer = setTimeout(() => { if (dead) { dead = false; fails = 0; load(idx, true); } }, 90000);
   }
 });
 audio.addEventListener('playing', () => { lastTick = Date.now(); stalls = 0; });
