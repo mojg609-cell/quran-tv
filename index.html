@@ -23,21 +23,18 @@ body{user-select:none}
 /* ---------- background ---------- */
 .bg{position:absolute;inset:0;overflow:hidden;
   background:radial-gradient(120% 95% at 50% -10%,#0d3a30 0%,#08221c 42%,#04100d 72%,#020a08 100%)}
-.bg .pat{position:absolute;left:50%;top:50%;width:180vmax;height:180vmax;transform:translate(-50%,-50%);
+.bg .pat{position:absolute;inset:0;
   background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%238ce8c8' stroke-width='1.1'%3E%3Crect x='40' y='40' width='80' height='80'/%3E%3Crect x='40' y='40' width='80' height='80' transform='rotate(45 80 80)'/%3E%3Ccircle cx='80' cy='80' r='58'/%3E%3C/g%3E%3C/svg%3E");
-  background-size:clamp(90px,11vmin,220px);opacity:.06;animation:spin 300s linear infinite}
-.bg .glowA,.bg .glowB{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5}
-.bg .glowA{width:70vmax;height:70vmax;left:-18vmax;top:-24vmax;background:radial-gradient(circle,rgba(79,209,168,.20),transparent 65%);animation:drift 26s ease-in-out infinite alternate}
-.bg .glowB{width:60vmax;height:60vmax;right:-16vmax;bottom:-22vmax;background:radial-gradient(circle,rgba(11,93,75,.55),transparent 65%);animation:drift 34s ease-in-out infinite alternate-reverse}
+  background-size:clamp(70px,12vmin,170px);opacity:.055}
+.bg .glowA,.bg .glowB{position:absolute;border-radius:50%}
+.bg .glowA{width:70vmax;height:70vmax;left:-18vmax;top:-24vmax;background:radial-gradient(circle,rgba(79,209,168,.18),rgba(79,209,168,.05) 42%,transparent 68%)}
+.bg .glowB{width:60vmax;height:60vmax;right:-16vmax;bottom:-22vmax;background:radial-gradient(circle,rgba(11,93,75,.6),rgba(11,93,75,.18) 45%,transparent 70%)}
 .bg .vig{position:absolute;inset:0;background:radial-gradient(75% 60% at 50% 45%,transparent 40%,rgba(0,0,0,.55) 100%)}
-@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
-@keyframes drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(4vmax,3vmax,0)}}
 
 /* ---------- glass ---------- */
 .glass{background:linear-gradient(160deg,rgba(20,64,55,.62),rgba(6,26,22,.72));
   border:1px solid var(--line);border-radius:clamp(14px,2.2vmin,30px);
-  box-shadow:0 2vmin 6vmin rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  box-shadow:0 2vmin 6vmin rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.07)}
 
 /* ---------- lock screen ---------- */
 .lockWrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;
@@ -99,8 +96,9 @@ body{user-select:none}
 .reciter{font-size:clamp(12px,2.15vmin,34px);color:#cdf3e4;letter-spacing:.02em}
 .barWrap{width:min(74vw,1150px);margin-top:clamp(8px,1.6vmin,26px)}
 .bar{height:clamp(4px,.85vmin,12px);border-radius:999px;background:rgba(140,232,200,.16);overflow:hidden}
-.barFill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#2fae8b,#8ce8c8);
-  box-shadow:0 0 2vmin rgba(140,232,200,.6);transition:width .35s linear}
+.barFill{height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#2fae8b,#8ce8c8);
+  box-shadow:0 0 2vmin rgba(140,232,200,.6);transform:scaleX(0);transform-origin:right center;
+  transition:transform .35s linear;will-change:transform}
 .times{display:flex;justify-content:space-between;direction:rtl;margin-top:.45em;
   font-size:clamp(9px,1.35vmin,18px);color:rgba(234,244,239,.55);font-variant-numeric:tabular-nums}
 
@@ -133,15 +131,21 @@ body{user-select:none}
   z-index:8;font-size:clamp(10px,1.6vmin,24px);padding:clamp(6px,1vmin,14px) clamp(12px,2vmin,28px);border-radius:999px;
   background:rgba(6,30,25,.9);border:1px solid rgba(140,232,200,.35);color:#eafff7;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.tapPlay{position:absolute;inset:0;z-index:9;display:grid;place-items:center;background:rgba(2,10,8,.62);backdrop-filter:blur(3px)}
+.tapPlay{position:absolute;inset:0;z-index:9;display:grid;place-items:center;background:rgba(2,10,8,.78)}
 .tapPlay[hidden]{display:none}
 .tapPlay div{padding:clamp(14px,2.6vmin,40px) clamp(22px,4vmin,64px);border-radius:999px;
   border:1px solid rgba(140,232,200,.5);background:rgba(9,50,42,.85);font-size:clamp(14px,2.6vmin,40px);font-weight:700;
   color:#f2fffa;box-shadow:0 0 6vmin rgba(120,235,200,.35);animation:breathe 2.6s ease-in-out infinite}
 .opening{position:absolute;inset:0;z-index:10;background:radial-gradient(circle at 50% 50%,#0a2a24,#020a08);
-  display:grid;place-items:center;transition:opacity .7s;font-family:'Amiri',serif;font-weight:700;font-size:clamp(20px,4.4vmin,64px);color:#bff6e3}
+  display:grid;place-items:center;transition:opacity .7s;font-family:'Amiri',serif;font-size:clamp(20px,4.4vmin,64px);color:#bff6e3}
 .opening[hidden]{display:none}
 .opening.fade{opacity:0;pointer-events:none}
+
+/* بنوقف الأنيميشن لما الصفحة تبقى في الخلفية أو لما الجهاز يطلب حركة أقل */
+body.paused *,body.paused *::before,body.paused *::after{animation-play-state:paused!important}
+@media (prefers-reduced-motion: reduce){
+  .heroRing,.livePill i,.tapPlay div,.opening{animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -293,9 +297,9 @@ function lockKeys(e) {
 
 /* ================= CHANNEL ENGINE ================= */
 const audio = new Audio();
-audio.preload = 'auto';
-const pre = new Audio(); pre.preload = 'auto';
-let idx = 0, playing = false, vol = 0.9, fails = 0, lastTick = 0;
+audio.preload = 'metadata';            // مفيش تحميل ورا الكواليس: التلاوة بتيجي وقت التشغيل بس
+audio.setAttribute('playsinline', '');
+let idx = 0, playing = false, vol = 0.9, fails = 0, lastTick = 0, stalls = 0, dead = false;
 
 const surahName = $('surahName'), reciterName = $('reciterName'), barFill = $('barFill');
 const tElapsed = $('tElapsed'), tTotal = $('tTotal'), nextName = $('nextName');
@@ -309,39 +313,59 @@ function renderNow(i) {
   surahName.textContent = t.name;
   reciterName.textContent = RECITERS[t.r].name;
   nextName.textContent = n.name;
-  tTotal.textContent = '00:00'; tElapsed.textContent = '00:00'; barFill.style.width = '0%';
-  try { pre.src = n.url; } catch (e) {}
+  tTotal.textContent = '00:00'; tElapsed.textContent = '00:00'; barFill.style.transform = 'scaleX(0)';
 }
 function play() {
-  audio.play().then(() => { playing = true; tapPlay.hidden = true; })
+  if (dead) { dead = false; fails = 0; }
+  audio.play().then(() => { playing = true; lastTick = Date.now(); tapPlay.hidden = true; })
     .catch(() => { playing = false; tapPlay.hidden = false; });
 }
 function load(i, autoplay) {
   idx = i; const t = trackAt(i);
+  try { audio.pause(); audio.removeAttribute('src'); audio.load(); } catch (e) {}   // بنفضّي التلاوة القديمة من الذاكرة
   audio.src = t.url; audio.volume = vol;
+  fails = 0; stalls = 0; dead = false; lastTick = Date.now();
   renderNow(i);
   if (autoplay) play();
 }
-function nextTrack() { fails = 0; load(idx + 1, true); }
-function prevTrack() { fails = 0; load(idx - 1, true); }
+function nextTrack() { load(idx + 1, true); }
+function prevTrack() { load(idx - 1, true); }
 
 audio.addEventListener('ended', nextTrack);
 audio.addEventListener('loadedmetadata', () => { tTotal.textContent = mmss(audio.duration); });
 audio.addEventListener('timeupdate', () => {
   lastTick = Date.now();
   const d = audio.duration;
-  if (isFinite(d) && d > 0) barFill.style.width = (audio.currentTime / d * 100).toFixed(2) + '%';
+  if (isFinite(d) && d > 0) barFill.style.transform = 'scaleX(' + (audio.currentTime / d).toFixed(4) + ')';
   tElapsed.textContent = mmss(audio.currentTime);
 });
-audio.addEventListener('error', () => {
+audio.addEventListener('error', () => {             // محاولات محدودة وبتبعد عن بعض، مش لوب مفتوح
+  if (dead) return;
   fails++;
-  if (fails <= 4) { showToast('بنعدّي لتلاوة تانية…'); setTimeout(() => load(idx + 1, true), 900); }
-  else { fails = 0; showToast('النت وقع، بنحاول تاني…'); setTimeout(() => load(idx, true), 6000); }
+  if (fails <= 4) {
+    const wait = Math.min(20000, 1500 * Math.pow(2, fails - 1));
+    showToast('التلاوة اتقطعت، بنحاول تاني…');
+    setTimeout(() => { if (!dead) load(idx + 1, true); }, wait);
+  } else {
+    dead = true; playing = false;
+    tapPlay.querySelector('div').textContent = 'النت وقع · دوس OK للمحاولة تاني';
+    tapPlay.hidden = false;
+  }
 });
+audio.addEventListener('playing', () => { lastTick = Date.now(); stalls = 0; });
 audio.addEventListener('stalled', () => { if (playing) showToast('بنحمّل التلاوة…'); });
 setInterval(() => {                                  // watchdog: لو الصوت وقف من نفسه
-  if (playing && audio.paused && Date.now() - lastTick > 25000) { fails = 0; load(idx + 1, true); }
+  if (!playing || dead) return;
+  if (audio.paused && Date.now() - lastTick > 30000) {
+    stalls++;
+    if (stalls <= 2) { audio.play().catch(() => {}); showToast('بنكمّل التلاوة…'); }
+    else { stalls = 0; load(idx + 1, true); }
+  }
 }, 5000);
+document.addEventListener('visibilitychange', () => {   // الصفحة في الخلفية: بنوقف الرسم، الصوت بيفضل شغال
+  document.body.classList.toggle('paused', document.hidden);
+  if (!document.hidden) lastTick = Date.now();
+});
 
 /* ---------- clock ---------- */
 function clock() {
@@ -377,7 +401,9 @@ function flashHint() { hintBar.classList.add('show'); clearTimeout(hintT); hintT
 function chanKeys(e) {
   const k = e.key;
   if (k === 'Enter' || k === ' ' || k === 'MediaPlayPause') {
-    if (audio.paused) play(); else { audio.pause(); playing = false; showToast('وقف مؤقت'); }
+    if (dead) load(idx, true);
+    else if (audio.paused) play();
+    else { audio.pause(); playing = false; showToast('وقف مؤقت'); }
     flashHint(); e.preventDefault();
   } else if (k === 'ArrowRight') { nextTrack(); showToast('التلاوة اللي بعدها'); flashHint(); e.preventDefault(); }
   else if (k === 'ArrowLeft') { prevTrack(); showToast('التلاوة اللي فاتت'); flashHint(); e.preventDefault(); }
